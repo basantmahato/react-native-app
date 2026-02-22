@@ -6,6 +6,11 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as React from 'react';
 import { useColorScheme } from 'react-native';
 import { Navigation } from './navigation';
+import {
+  MD3DarkTheme,
+  MD3LightTheme,
+  PaperProvider,
+} from 'react-native-paper';
 
 Asset.loadAsync([
   ...NavigationAssets,
@@ -20,18 +25,16 @@ const prefix = createURL('/');
 export function App() {
   const colorScheme = useColorScheme();
 
-  const theme = colorScheme === 'dark' ? DarkTheme : DefaultTheme
+  const paperTheme =
+    colorScheme === 'dark' ? MD3DarkTheme : MD3LightTheme;
+  const navigationTheme =
+    colorScheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
-    <Navigation
-      theme={theme}
-      linking={{
-        enabled: 'auto',
-        prefixes: [prefix],
-      }}
-      onReady={() => {
-        SplashScreen.hideAsync();
-      }}
-    />
+    <PaperProvider theme={paperTheme}>
+      <Navigation theme={navigationTheme} onReady={() => {
+          SplashScreen.hideAsync();
+        }} />
+    </PaperProvider>
   );
 }
